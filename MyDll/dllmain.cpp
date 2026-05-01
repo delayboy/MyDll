@@ -185,7 +185,9 @@ LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg)
 	{
-
+	case WM_SETCURSOR:
+		SetCursor(LoadCursor(NULL, IDC_ARROW));
+		return TRUE;
 	case WM_PAINT:
 	{
 		PAINTSTRUCT ps;
@@ -292,6 +294,7 @@ extern "C" __declspec(dllexport) void MySetWindowInterceptMode(HWND hwnd,bool us
 		LONG_PTR exStyle = GetWindowLongPtr(hwnd, GWL_EXSTYLE);
 		exStyle &= ~WS_EX_TRANSPARENT;
 		SetWindowLongPtr(hwnd, GWL_EXSTYLE, exStyle);
+		SetWindowPos(hwnd, NULL, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED);
 		// 可选：改变外观提示用户当前可交互（比如改变透明度）
 		SetLayeredWindowAttributes(hwnd, RGB(0, 0, 0), 128, LWA_ALPHA);
 	}
@@ -301,7 +304,7 @@ extern "C" __declspec(dllexport) void MySetWindowInterceptMode(HWND hwnd,bool us
 		LONG_PTR exStyle = GetWindowLongPtr(hwnd, GWL_EXSTYLE);
 		exStyle |= WS_EX_TRANSPARENT;
 		SetWindowLongPtr(hwnd, GWL_EXSTYLE, exStyle);
-
+		SetWindowPos(hwnd, NULL, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED);
 		// 恢复原始外观
 		SetLayeredWindowAttributes(hwnd, RGB(0, 0, 0), 0, LWA_COLORKEY);
 	}
@@ -320,6 +323,7 @@ extern "C" __declspec(dllexport) HWND CreateTransparentWindow(int x,int y,int nW
 
 	wc.lpfnWndProc = WindowProc;
 	wc.hInstance = hInstance;
+	wc.hCursor = LoadCursor(NULL, IDC_ARROW);
 	wc.hbrBackground = (HBRUSH)GetStockObject(NULL_BRUSH); // 使用透明背景 NULL_BRUSH
 	wc.lpszClassName = "TransparentWindow";
 	pyPaintCallback = callback;
