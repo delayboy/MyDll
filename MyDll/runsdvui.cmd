@@ -1,0 +1,2 @@
+cd /d "Z:\Computer\Program\Program_maker\CPlus\MyDll\MyDll\MyDll" &msbuild "MyDll.vcxproj" /t:sdvViewer /p:configuration="Debug" /p:platform="x64" /p:SolutionDir="Z:\Computer\Program\Program_maker\CPlus\MyDll\MyDll" 
+exit %errorlevel% 
